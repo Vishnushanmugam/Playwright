@@ -25,11 +25,15 @@ const Config= {
     browserName :'chromium',
     // browserName :'webkit'
     // browserName :'webkit'
+    
+    headless:false,
 
-    headless:false
+  launchOptions:{
+  slowMo:500},
   }
 };
 export default defineConfig({
   reporter: [['html', { open: 'always' }]],
+  
 });
 module.exports =Config
