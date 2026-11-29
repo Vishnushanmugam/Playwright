@@ -24,7 +24,7 @@ const error= await fail.textContent()
 console.log(error)
 
 if (error == "Epic sadface: Sorry, this user has been locked out."){
-    await userName.fill("");
+    await userName.clear();
     await userName.fill("standard_user")
     await Submit.click()
 }else{
@@ -35,3 +35,42 @@ if (error == "Epic sadface: Sorry, this user has been locked out."){
 
 })
 
+test("Rahul Shetty website", async({page})=>{
+await page.goto("https://rahulshettyacademy.com/loginpagePractise/");
+const username=page.locator("#username");
+const password=page.locator("[type='password']");
+const submit = page.locator("[name='signin']");
+const card=page.locator(".card-body a")
+
+await username.fill("rahulshettyacademy");
+await password.fill("Learning@830$3mK2");
+await submit.click();
+
+// const First_card=await card.first().textContent()
+// console.log(First_card)
+
+// WaitFor() is used to explicitly wait for the element's text content to be displayed.
+// Playwright does not provide auto-waiting for allTextContents(), so we use an explicit wait
+// to ensure the list/array of text values is available before retrieving them.
+await card.first().waitFor();
+const allcards=await card.allTextContents();
+console.log(allcards);
+
+
+// ---------------------------------------––
+await page.goto("https://rahulshettyacademy.com/client/")
+const C_username=page.locator("[formcontrolname='userEmail']")
+const C_password=page.locator("#userPassword")
+const C_login=page.locator(".login-btn")
+
+console.log("Client Page Script Running")
+await C_username.fill("blkkgh@olipii.com")
+await C_password.fill("Abcd@1234")
+await C_login.click()
+
+// WaitFor() is used to explicitly wait for the element's text content to be displayed.
+// Playwright does not provide auto-waiting for allTextContents(), so we use an explicit wait
+// to ensure the list/array of text values is available before retrieving them.
+await page.locator(".card-body").first().waitFor();
+console.log(await page.locator(".card-body").allTextContents());
+})

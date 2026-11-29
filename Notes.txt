@@ -13,3 +13,5 @@ Entering the value(text) in the text-box/input-box want to use - Fill method (ty
 2. page opens a browser page.
 3. page.goto() navigates to the website.
 4. expect – Used to verify whether the actual result matches the expected result (assertions).
+
+
