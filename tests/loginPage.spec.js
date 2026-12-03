@@ -35,7 +35,7 @@ if (error == "Epic sadface: Sorry, this user has been locked out."){
 
 })
 
-test("Rahul Shetty website", async({page})=>{
+test("Login Page Validating -2", async({page})=>{
 await page.goto("https://rahulshettyacademy.com/loginpagePractise/");
 const username=page.locator("#username");
 const password=page.locator("[type='password']");
@@ -52,12 +52,13 @@ await submit.click();
 // WaitFor() is used to explicitly wait for the element's text content to be displayed.
 // Playwright does not provide auto-waiting for allTextContents(), so we use an explicit wait
 // to ensure the list/array of text values is available before retrieving them.
-await card.first().waitFor();
+await page.locator(".col-lg-9").waitFor();
 const allcards=await card.allTextContents();
 console.log(allcards);
+});
 
 
-// ---------------------------------------––
+test ("Login Page Validating-3",async({page})=>{
 await page.goto("https://rahulshettyacademy.com/client/")
 const C_username=page.locator("[formcontrolname='userEmail']")
 const C_password=page.locator("#userPassword")
@@ -68,9 +69,7 @@ await C_username.fill("blkkgh@olipii.com")
 await C_password.fill("Abcd@1234")
 await C_login.click()
 
-// WaitFor() is used to explicitly wait for the element's text content to be displayed.
-// Playwright does not provide auto-waiting for allTextContents(), so we use an explicit wait
-// to ensure the list/array of text values is available before retrieving them.
-await page.locator(".card-body").first().waitFor();
-console.log(await page.locator(".card-body").allTextContents());
+//The "waitForLoadState('networkidle')" is a method is used to wait until network activity becomes idle.
+await page.waitForLoadState('networkidle')
+console.log(await page.locator(".card-body b").allTextContents());
 })

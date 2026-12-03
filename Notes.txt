@@ -9,9 +9,11 @@ Attribute value= [name='login-button']
 
 Entering the value(text) in the text-box/input-box want to use - Fill method (type method is depreciation)
 
-1. test() creates a test case.
+1. test(): creates a test case.The test function in Playwright is specifically designed to define and execute a test case.
 2. page opens a browser page.
-3. page.goto() navigates to the website.
+3. page.goto(): method navigates to the specified URL and indeed waits for the page to load completely before the subsequent lines of code are executed, which is crucial for proper test execution.
 4. expect – Used to verify whether the actual result matches the expected result (assertions).
 
+waitForLoadState('networkidle') :It's is a method is used to wait until network activity becomes idle.
 
+WaitFor : // WaitFor() is used to explicitly wait for the element's text content to be displayed. (In some application, the waitForLoadState might be work)
