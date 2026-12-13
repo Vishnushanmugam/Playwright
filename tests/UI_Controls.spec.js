@@ -40,8 +40,10 @@ test ('Child Tab Opening', async({browser})=>{
 
     const content_split = content.split('@');
     const mail_domain=content_split[1].split(" ")[0];
-    console.log(mail_domain);
+    // console.log(mail_domain);
 
-    await page.locator("#username").inputValue(mail_domain);
-
+    await page.locator("#username").fill(mail_domain);
+    // await page.pause()
+    console.log(await page.locator("#username").textContent());
+    console.log(await page.locator("#username").inputValue());
 })

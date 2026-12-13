@@ -17,3 +17,10 @@ Entering the value(text) in the text-box/input-box want to use - Fill method (ty
 waitForLoadState('networkidle') :It's is a method is used to wait until network activity becomes idle.
 
 WaitFor : // WaitFor() is used to explicitly wait for the element's text content to be displayed. (In some application, the waitForLoadState might be work)
+
+TextContent() -- InputValue() ::--> 
+    -- The TextContent() is a method that will grab the value before the DOM is load and settele.
+        EX-> If a user try to fetch the value from input box using TextContent() method, no value will be printed. Bcz, there is no value in while DOM is running.
+        Even the value is added in the input box, because the value added by human/machine. The value will add after DOM settled. 
+    -- The InputValue() is a method that will grab the value after the DOM is load and settle.
+        EX-> If a user try to fetch the value using InputValue() method, the value will be printed.
