@@ -82,7 +82,6 @@ await expect(page.locator(".m-3 [class='title']")).toHaveText(productName) //Ens
 
 // ------Grabing the Order I'd---------
 const order_id=await page.locator(".em-spacer-1 .ng-star-inserted").textContent()
-let order_Id =order_id.split(" ")
 
 // ------Landing Order Section---------
 await page.locator("button[routerlink*='myorders']").click();
@@ -91,12 +90,15 @@ const table_order_count=await table.locator("[scope='row']").count()
 
 for (let i=0; i<table_order_count; i++){
     const row=await table.locator("[scope='row']").nth(i).allInnerTexts();
-    if(row.includes(order_Id[2])){
+    if(order_id.includes(row)){
 
         // --------Landing Order Detailed page--------
         expect(await table.locator("button.btn-primary").nth(i).click());
         break;
 }}
+
+const orderId_Details = await page.locator(".col-text").textContent();
+expect (order_id.includes(orderId_Details)).toBeTruthy()
 expect(await page.locator(":has-text('Thank you for Shopping With Us')"));
 expect(await page.locator(".email-title").isVisible());
 })
