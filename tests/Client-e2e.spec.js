@@ -99,6 +99,6 @@ for (let i=0; i<table_order_count; i++){
 
 const orderId_Details = await page.locator(".col-text").textContent();
 expect (order_id.includes(orderId_Details)).toBeTruthy()
-expect(await page.locator(":has-text('Thank you for Shopping With Us')"));
-expect(await page.locator(".email-title").isVisible());
+await expect( page.locator(":has-text('Thank you for Shopping With Us')")).isVisible();
+await expect( page.locator(".email-title").isVisible());
 })
