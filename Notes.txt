@@ -1,23 +1,89 @@
-Playwright Notes:
-
+CSS Selectors:
+----------------------
 Locators -> Playwright is mostly using the CSS locators like #ID, Class, and Attribute.
 
 id value= "#username"
 class value = ".password"
-Attribute value= [name='login-button']
+Attribute value= [name='login-button'] / .abc[name='btn'] (class with attribute) / 'app-cart' (components or element)
 
+User-Facing Locators:
+----------------------
+getByPlaceholder -> If the input filed have placeholder option, we can use the GetByPlaceholder method and access the input locaton
+getByLabel -> When the lable is checkbox or radiobutton, we can access the location using the method getByLable.
+getByRole -> When we clicking the button, links, img, srolling. We can access the elements using GetByRole method.
+getByText -> The GetByText is a method, check in that page contains that text value
+selectOption -> Selecting the option from the dropdown like Gender -> Male, Female
 
-Entering the value(text) in the text-box/input-box want to use - Fill method (type method is depreciation)
+Entering the values in the text-box/input-box want to use - Fill method (type method is depreciation)
 
 1. test(): creates a test case.The test function in Playwright is specifically designed to define and execute a test case.
 2. page opens a browser page.
 3. page.goto(): method navigates to the specified URL and indeed waits for the page to load completely before the subsequent lines of code are executed, which is crucial for proper test execution.
 4. expect – Used to verify whether the actual result matches the expected result (assertions).
 
+Playwright Timeouts:
+----------------------
+By default, Playwright waits for 30 seconds for action timeouts and 5 seconds for assertion timeouts.
+
+Difference Between Actions and Assertions
+    Actions mean performing operations such as check(), click(), fill(), selectOption(), etc.
+    Assertions (Expect) mean verifying something after performing certain actions.
+    For example, after clicking the Login button, we expect a success message to be displayed:
+        await expect(locator).toBeVisible();
+
+Why Do We Need to Set Timeouts?
+    Sometimes, a website takes longer than expected to perform certain actions or display elements.
+    In such cases, we need to increase the timeout to give the application enough time to complete the action or display the expected element. Otherwise, the test may fail due to a timeout error.
+
+1. Actions timeout:
+    When a action take times to perform certain things like click(), check(). We wants to use Action timeout.
+    We can give the action timeout globally (config file) for all actions. But some actions takes more time. So, we need add the time to code level
+        For example:
+            Global Level: 
+            use: { actionTimeout: 10 * 1000},
+            Code Level: 
+            await page.getByRole("button",{name:"Submit"}).click({timeout:10000});
+
+2. Test Level Timeout:
+    By default Test Level timeout 30 seconds in Global (config file). That will common for all the tests.
+    some tests takes more time to execute. So, we setting a specific timeout for test Level. We can overwrite a custom timeout for test's within a particular test without affecting that global timeout settings. 
+    For example:
+        Global Level: 
+            [timeout:30000]
+        Test Level:
+        test.setTimeout(60000);
+
+3. Assertion-Level Timeouts: There are three ways to configure assertion timeouts:
+1. Global-Level Timeout
+    We can configure a specific timeout for all assertions in the Playwright configuration file.
+    export default {
+      expect: {
+        timeout: 10000
+      }, // 10 seconds
+    };
+    This timeout applies globally to all assertions in the test suite unless overridden.
+
+2. Test-Specific Assertion Timeout
+    We can configure a custom timeout for assertions within a particular test without affecting the timeout settings of other tests.
+    For example:
+        const slowExpect = expect.configure({ timeout: 10000 });
+        // Waits up to 10 seconds for the assertion to pass.
+        // If the expected condition is not met within 10 seconds, the assertion fails.
+        await slowExpect(page.locator(":has-text('Thank you for Shopping With Us')")).toBeVisible();
+        
+3.  Step-Level Timeout
+    We can also specify a timeout for an individual assertion when we want to wait for a particular element.   
+    For example, after clicking the Login button, the Home page might take 8 seconds to load.
+        await page.getByRole('button', { name: 'Login' }).click(); // Performs the click action
+        await expect(page.getByRole('heading', { name: 'Home' })).toBeVisible({ timeout: 8000 }); // Waits up to 8 seconds
+
+
 waitForLoadState('networkidle') :It's is a method is used to wait until network activity becomes idle.
 
-WaitFor : // WaitFor() is used to explicitly wait for the element's text content to be displayed. (In some application, the waitForLoadState might be work)
-
+WaitFor:
+    WaitFor() is used to explicitly wait for an element (locator) to load and identify the content displayed on the screen. 
+    (In some applications, waitForLoadState() might work as well.) It waits until the test-level timeout is reached.
+    
 TextContent() -- InputValue() ::--> 
     -- The TextContent() is a method that will grab the value before the DOM is load and settele.
         EX-> If a user try to fetch the value from input box using TextContent() method, no value will be printed. Bcz, there is no value in while DOM is running.
