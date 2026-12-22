@@ -16,16 +16,19 @@ const Config= {
   testDir: './tests',
   reporter :"html",
   
-  timeout:30000, //Global waiting time
+  timeout:30000, //Global Test Timeout means, the test wants to complete the execution within that time period. Else it will fails
 
   expect:{
-    timeout:5000  //Waiting only for Assertions
+    timeout:5000  //Global Waiting only for Assertions
   },
   use:{
     browserName :'chromium',
     // browserName :'webkit'
     // browserName :'webkit'
-    
+    use: {
+    actionTimeout: 10 * 1000, //Global Action Timeout for Every Actions like Click(), Fill(), Check()
+    navigationTimeout: 30 * 1000, 
+  },
     headless:false,
 
   launchOptions:{
