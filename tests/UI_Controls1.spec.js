@@ -1,5 +1,6 @@
 const {test, expect} =require ('@playwright/test')
 
+//Learning the Dropdowns, Check-Box, Changing Tabs
 test ('UI Controls', async({page})=>{
  
     const link=page.locator("[href*='documents-request']")
