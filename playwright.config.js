@@ -29,7 +29,7 @@ const Config= {
     actionTimeout: 10 * 1000, //Global Action Timeout for Every Actions like Click(), Fill(), Check()
     navigationTimeout: 30 * 1000, 
   },
-    headless:!!process.env.CI,,
+    headless:!!process.env.CI,
 
   launchOptions:{
   slowMo:500},
