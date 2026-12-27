@@ -1,5 +1,6 @@
 const {test, expect} = require ('@playwright/test');
 
+
 test ("E2E",async({page})=>{
 await page.goto("https://rahulshettyacademy.com/client/")
 
