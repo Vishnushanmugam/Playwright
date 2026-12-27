@@ -90,3 +90,30 @@ TextContent() -- InputValue() ::-->
         Even the value is added in the input box, because the value added by human/machine. The value will add after DOM settled. 
     -- The InputValue() is a method that will grab the value after the DOM is load and settle.
         EX-> If a user try to fetch the value using InputValue() method, the value will be printed.
+
+
+Playwright Flags:
+1. Using the --UI, we can intractive with GUI running, watching, and debugging the code E2E.
+npx playwright test --ui
+
+2. Using the --debug, placeholder will open inspector and we can able to debug the code step by 
+step and can locate the correct location for the wrong one.
+npx playwright test tests/abc.spec.js --debug
+
+3. Using the --headed, we can execute the script in visible browser
+npx playwright test tests/abc.spec.js --headed
+
+4. Using the --browser <name>, we can execute the script in specific visible browser
+npx playwright test tests/abc.spec.js --browser <name>
+
+5. Using the --help, we can see the helping commends/Flags
+npx playwright test --help
+
+CODEGEN: 
+    It's a playwright inbuilt recording tool. we can open a browser, click and type manually, 
+    and it writes the test code for you in real time.
+        Commend: npx playwright codegen + Website URL.
+
+    In that inspector we can change the programming language.
+    It will cover 60% of test cases. 
+
