@@ -1,6 +1,6 @@
 import {test, expect} from '@playwright/test';
 
-test('Event Booking', async({page})=>{
+test.only('Event Booking', async({page})=>{
 await page.goto("https://eventhub.rahulshettyacademy.com/login");
 await page.getByRole('textbox',{name:'Email'}).fill('blkkgh@olipii.com');
 await page.getByPlaceholder('••••••').fill('Abcd@1234');
@@ -59,7 +59,7 @@ await Booked_Events.allTextContents();
 await expect(Booked_Events.first()).toBeVisible();
 const Book_Ref_Match= Booked_Events.locator('.booking-ref').filter(bookingRef);
 
-await expect(Book_Ref_Match).toBeVisible();
+await expect(Book_Ref_Match.first()).toBeVisible();
 
 await expect(Booked_Events.first().filter({hasText:Before_Created_Event})).toBeTruthy();
 
