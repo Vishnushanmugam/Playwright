@@ -1,6 +1,6 @@
 import {test, expect} from '@playwright/test';
 
-test.only('Event Booking', async({page})=>{
+test('Event Booking', async({page})=>{
 await page.goto("https://eventhub.rahulshettyacademy.com/login");
 await page.getByRole('textbox',{name:'Email'}).fill('blkkgh@olipii.com');
 await page.getByPlaceholder('••••••').fill('Abcd@1234');
