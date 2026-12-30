@@ -21,6 +21,13 @@ page.on('dialog',dialog=>dialog.accept()); //dismiss() for cancel the popup, //a
 await page.locator("#confirmbtn").click();
 });
 
+test ("Prompt Popup", async({page})=>{
+await page.goto('https://testautomationpractice.blogspot.com/');
+const Pro_Name='John'
+page.on('dialog',dialog=>dialog.accept(Pro_Name));
+await page.getByRole('button', { name: 'Prompt Alert' }).click();
+await expect(page.getByText(`Hello ${Pro_Name}! How are you today?`));
+})
 
 // When two elements match the same locator but only one is visible, use the :visible pseudo-selector
 test("IFrame",async({page})=>{
