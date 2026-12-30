@@ -2,9 +2,10 @@
 import { test, expect } from '@playwright/test';
 
 test('test', async ({ page }) => {
+  test.setTimeout(60000);
   await page.goto('https://www.amazon.in/');
   await page.getByRole('searchbox', { name: 'Search Amazon.in' }).click();
-  await page.getByRole('searchbox', { name: 'Search Amazon.in' }).fill('laptop');
+  await page.getByRole('searchbox', { name: 'Search Amazon.in' }).fill('OMEN Transcend 14-in Gaming');
   await page.getByRole('button', { name: 'Go', exact: true }).click();
   await page.getByRole('link', { name: 'Apply the filter HP to narrow' }).click();
   await page.getByRole('link', { name: 'Apply the filter 32 GB to' }).click();
